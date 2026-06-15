@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f2f8ee;
+  font-family: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+}
+
+::selection {
+  background: rgba(77, 124, 72, 0.24);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(77, 124, 72, 0.38);
+  outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+label,
+nav,
+[role="tab"] {
+  font-weight: 500;
+}
+
+button.font-semibold,
+label.font-semibold,
+nav .font-semibold,
+[role="tab"].font-semibold {
+  font-weight: 500;
+}
+
+p,
+li,
+dd,
+dt,
+input,
+select,
+textarea {
+  font-weight: 400;
+}
+
+.calm-field {
+  @apply w-full rounded-2xl border border-moss/15 bg-white/85 px-4 py-3 text-ink outline-none shadow-sm transition placeholder:text-muted/65 hover:border-moss/25 focus:border-moss focus:bg-white focus:ring-4 focus:ring-moss/15 disabled:cursor-not-allowed disabled:bg-softgreen/50 disabled:text-muted dark:border-white/10 dark:bg-white/10 dark:text-mist dark:placeholder:text-mist/45 dark:focus:bg-white/15;
+}
+
+.primary-button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-moss px-5 py-3 font-medium text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#326b30] hover:shadow-glow disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-50;
+}
+
+.secondary-button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-moss/15 bg-white/80 px-5 py-3 font-medium text-moss shadow-sm transition hover:-translate-y-0.5 hover:border-moss/25 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/10 dark:text-mist dark:hover:bg-white/15;
+}
+
+.glass-card {
+  @apply rounded-3xl border border-moss/10 bg-white/80 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-[#17231a]/75;
+}
+
+.focus-surface {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(120, 165, 90, 0.24), transparent 30%),
+    radial-gradient(circle at 82% 3%, rgba(139, 214, 222, 0.15), transparent 25%),
+    radial-gradient(circle at 70% 82%, rgba(233, 167, 188, 0.12), transparent 26%),
+    linear-gradient(135deg, #edf6f0 0%, #fafbf4 48%, #eef7e9 100%);
+}
+
+.dark .focus-surface {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(120, 165, 90, 0.20), transparent 30%),
+    radial-gradient(circle at 86% 6%, rgba(139, 214, 222, 0.12), transparent 24%),
+    linear-gradient(135deg, #0f1812 0%, #17281b 52%, #101712 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
